@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titik Tuju - Jelajahi Keindahan Indonesia & Dunia</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        sunset: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-ocean-600 selection:text-white">
+
+    <!-- ==================== 1. NAVBAR RESPONSIF ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-600 to-sky-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-slate-900">Titik<span class="text-ocean-600">Tuju</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-sunset-600 -mt-1">Tour & Travel</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-semibold text-slate-700 hover:text-ocean-600 transition-colors">Beranda</a>
+                    <a href="#paket-wisata" class="text-sm font-semibold text-slate-700 hover:text-ocean-600 transition-colors">Paket Wisata</a>
+                    <a href="#destinasi-populer" class="text-sm font-semibold text-slate-700 hover:text-ocean-600 transition-colors">Destinasi Populer</a>
+                    <a href="#keunggulan" class="text-sm font-semibold text-slate-700 hover:text-ocean-600 transition-colors">Keunggulan</a>
+                    <a href="#testimoni" class="text-sm font-semibold text-slate-700 hover:text-ocean-600 transition-colors">Testimoni</a>
+                </nav>
+
+                <!-- Tombol Aksi & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCheckBookingModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ocean-50 text-ocean-700 hover:bg-ocean-600 hover:text-white font-semibold text-sm transition-all border border-ocean-200 hover:border-ocean-600 shadow-sm">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Cek Pesanan</span>
+                    </button>
+                    
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-ocean-50 hover:text-ocean-600">Beranda</a>
+            <a href="#paket-wisata" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-ocean-50 hover:text-ocean-600">Paket Wisata</a>
+            <a href="#destinasi-populer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-ocean-50 hover:text-ocean-600">Destinasi Populer</a>
+            <a href="#keunggulan" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-ocean-50 hover:text-ocean-600">Keunggulan</a>
+            <a href="#testimoni" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-ocean-50 hover:text-ocean-600">Testimoni</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION & WIDGET PENCARIAN ==================== -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Background Visual Gunung Fuji Jepang dengan Overlay Gradien -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/080103_hakkai_fuji.jpg/1920px-080103_hakkai_fuji.jpg" 
+                 onerror="this.src='https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1920&q=80'"
+                 alt="Pemandangan Gunung Fuji Jepang" 
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/88 via-slate-900/72 to-slate-950/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl text-white space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Partner Perjalanan Terbaik di Indonesia</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Jelajahi Surga Tersembunyi <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">Nusantara & Dunia</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                    Nikmati pengalaman liburan tanpa ribet dengan paket wisata terkurasi, pemandu lokal bersertifikat, dan harga transparan untuk setiap petualangan Anda.
+                </p>
+            </div>
+
+            <!-- Widget Pencarian Interaktif -->
+            <div class="mt-10 bg-white rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-100 max-w-5xl">
+                <form id="hero-search-form" onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <!-- Input Destinasi / Kata Kunci -->
+                    <div class="md:col-span-4">
+                        <label for="search-keyword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fa-solid fa-location-dot text-ocean-600 mr-1"></i> Destinasi / Kata Kunci
+                        </label>
+                        <input type="text" id="search-keyword" placeholder="Contoh: Raja Ampat, Bromo, Jepang..." 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:bg-white transition-all">
+                    </div>
+
+                    <!-- Pilih Kategori Wisata -->
+                    <div class="md:col-span-4">
+                        <label for="search-category" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fa-solid fa-layer-group text-ocean-600 mr-1"></i> Kategori Wisata
+                        </label>
+                        <select id="search-category" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:bg-white transition-all">
+                            <option value="Semua">Semua Kategori</option>
+                            <option value="Haji & Umroh">Haji & Umroh</option>
+                            <option value="Pantai & Bahari">Pantai & Bahari</option>
+                            <option value="Pegunungan & Alam">Pegunungan & Alam</option>
+                            <option value="Budaya & Sejarah">Budaya & Sejarah</option>
+                            <option value="Internasional">Internasional</option>
+                        </select>
+                    </div>
+
+                    <!-- Jumlah Peserta -->
+                    <div class="md:col-span-2">
+                        <label for="search-guests" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            <i class="fa-solid fa-users text-ocean-600 mr-1"></i> Peserta
+                        </label>
+                        <input type="number" id="search-guests" min="1" max="50" value="2" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:bg-white transition-all">
+                    </div>
+
+                    <!-- Tombol Cari -->
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sunset-500 to-orange-500 hover:from-sunset-600 hover:to-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Cari Paket</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Statistik Singkat -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl text-white">
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">50+</p>
+                    <p class="text-xs sm:text-sm text-slate-300">Destinasi Pilihan</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">12.500+</p>
+                    <p class="text-xs sm:text-sm text-slate-300">Wisatawan Puas</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">4.9/5</p>
+                    <p class="text-xs sm:text-sm text-slate-300">Rating Ulasan</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-extrabold text-amber-400">24/7</p>
+                    <p class="text-xs sm:text-sm text-slate-300">Dukungan Perjalanan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. KATALOG PAKET WISATA ==================== -->
+    <section id="paket-wisata" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-ocean-600 font-bold text-sm uppercase tracking-wider">Penawaran Terbaik</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Paket Wisata Pilihan</h2>
+                    <p class="text-slate-600 mt-2 max-w-xl">Temukan berbagai paket tur lengkap dengan akomodasi nyaman, transportasi, dan pemandu wisata berpengalaman.</p>
+                </div>
+
+                <!-- Filter Kategori Pills -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button onclick="filterByCategory('Semua')" data-cat="Semua" class="cat-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-ocean-600 text-white shadow-md">Semua (20)</button>
+                    <button onclick="filterByCategory('Haji & Umroh')" data-cat="Haji & Umroh" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-ocean-50 border border-slate-200"><i class="fa-solid fa-kaaba text-emerald-600 mr-1"></i>Haji & Umroh</button>
+                    <button onclick="filterByCategory('Pantai & Bahari')" data-cat="Pantai & Bahari" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-ocean-50 border border-slate-200">Pantai & Bahari</button>
+                    <button onclick="filterByCategory('Pegunungan & Alam')" data-cat="Pegunungan & Alam" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-ocean-50 border border-slate-200">Pegunungan & Alam</button>
+                    <button onclick="filterByCategory('Budaya & Sejarah')" data-cat="Budaya & Sejarah" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-ocean-50 border border-slate-200">Budaya & Sejarah</button>
+                    <button onclick="filterByCategory('Internasional')" data-cat="Internasional" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-ocean-50 border border-slate-200">Internasional</button>
+                </div>
+            </div>
+
+            <!-- Info Status Filter -->
+            <div id="filter-status" class="hidden mb-6 flex items-center justify-between bg-ocean-50 border border-ocean-200 px-4 py-3 rounded-xl text-sm text-ocean-800">
+                <span id="filter-status-text">Menampilkan hasil pencarian...</span>
+                <button onclick="resetFilters()" class="font-bold text-ocean-700 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Filter
+                </button>
+            </div>
+
+            <!-- Grid Kartu Paket Wisata -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Di-render secara dinamis melalui JavaScript -->
+            </div>
+
+            <!-- Empty State jika pencarian tidak ditemukan -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">Paket Wisata Tidak Ditemukan</h3>
+                <p class="text-slate-500 mt-1 max-w-md mx-auto">Maaf, kami tidak menemukan paket yang sesuai dengan kata kunci atau filter Anda. Silakan coba kata kunci lain.</p>
+                <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 rounded-xl bg-ocean-600 text-white font-semibold text-sm hover:bg-ocean-700 transition-colors">
+                    Tampilkan Semua Paket
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DESTINASI POPULER (QUICK HIGHLIGHT) ==================== -->
+    <section id="destinasi-populer" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-sunset-600 font-bold text-sm uppercase tracking-wider">Inspirasi Liburan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Destinasi Paling Diminati</h2>
+                <p class="text-slate-600 mt-2">Klik destinasi favorit di bawah untuk langsung melihat ketersediaan paket tur terbaik kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Destinasi 1 -->
+                <div onclick="quickFilterDestination('Raja Ampat')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/0d9488/ffffff?text=Raja+Ampat'"
+                         alt="Raja Ampat" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-ocean-600/90">Papua Barat</span>
+                        <h3 class="text-xl font-bold mt-2">Raja Ampat</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Surga Bawah Laut Dunia</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 2 -->
+                <div onclick="quickFilterDestination('Labuan Bajo')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/0284c7/ffffff?text=Labuan+Bajo'"
+                         alt="Labuan Bajo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-ocean-600/90">Nusa Tenggara Timur</span>
+                        <h3 class="text-xl font-bold mt-2">Labuan Bajo</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Pulau Padar & Komodo</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 3 -->
+                <div onclick="quickFilterDestination('Bromo')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/d97706/ffffff?text=Gunung+Bromo'"
+                         alt="Gunung Bromo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sunset-600/90">Jawa Timur</span>
+                        <h3 class="text-xl font-bold mt-2">Gunung Bromo</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Golden Sunrise & Kawah Ijen</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 4 -->
+                <div onclick="quickFilterDestination('Jepang')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/0f766e/ffffff?text=Tokyo+Kyoto'"
+                         alt="Jepang" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-600/90">Internasional</span>
+                        <h3 class="text-xl font-bold mt-2">Tokyo & Kyoto</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Pesona Sakura & Budaya</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 5 -->
+                <div onclick="quickFilterDestination('Lombok')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/0d9488/ffffff?text=Lombok+Gili'"
+                         alt="Lombok & Gili Trawangan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-ocean-600/90">Nusa Tenggara Barat</span>
+                        <h3 class="text-xl font-bold mt-2">Lombok & Gili</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Gili Trawangan & Mandalika</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 6 -->
+                <div onclick="quickFilterDestination('Danau Toba')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/059669/ffffff?text=Danau+Toba'"
+                         alt="Danau Toba" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-600/90">Sumatera Utara</span>
+                        <h3 class="text-xl font-bold mt-2">Danau Toba</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Samosir & Bukit Holbung</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 7 -->
+                <div onclick="quickFilterDestination('Korea Selatan')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/e11d48/ffffff?text=Seoul+Korea'"
+                         alt="Seoul Korea Selatan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-600/90">Internasional</span>
+                        <h3 class="text-xl font-bold mt-2">Seoul & Nami Island</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Pesona Autumn Korea</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 8 -->
+                <div onclick="quickFilterDestination('Swiss')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/0284c7/ffffff?text=Swiss+Alpen'"
+                         alt="Swiss Alpen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sky-600/90">Internasional</span>
+                        <h3 class="text-xl font-bold mt-2">Swiss & Alpen</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Lucerne, Interlaken & Jungfraujoch</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 9: Makkah & Madinah -->
+                <div onclick="quickFilterDestination('Umroh')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/047857/ffffff?text=Makkah+%26+Madinah'"
+                         alt="Makkah dan Madinah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-600/90">Haji & Umroh</span>
+                        <h3 class="text-xl font-bold mt-2">Makkah & Madinah</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Masjidil Haram & Masjid Nabawi</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 10: Banda Neira -->
+                <div onclick="quickFilterDestination('Banda Neira')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/0d9488/ffffff?text=Banda+Neira'"
+                         alt="Banda Neira Maluku" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-ocean-600/90">Maluku</span>
+                        <h3 class="text-xl font-bold mt-2">Banda Neira</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Jejak Sejarah Rempah & Lava Flow</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 11: Pulau Sumba -->
+                <div onclick="quickFilterDestination('Sumba')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/d97706/ffffff?text=Pulau+Sumba'"
+                         alt="Pulau Sumba NTT" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-sunset-600/90">Nusa Tenggara Timur</span>
+                        <h3 class="text-xl font-bold mt-2">Pulau Sumba</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Bukit Wairinding & Laguna Weekuri</p>
+                    </div>
+                </div>
+
+                <!-- Destinasi 12: Turki Cappadocia -->
+                <div onclick="quickFilterDestination('Turki')" class="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+                    <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.src='https://placehold.co/600x800/e11d48/ffffff?text=Turki+Cappadocia'"
+                         alt="Turki Cappadocia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 text-white">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-600/90">Internasional</span>
+                        <h3 class="text-xl font-bold mt-2">Istanbul & Cappadocia</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Balon Udara & Hagia Sophia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-500 to-sky-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-compass text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-xl tracking-tight text-white">Titik<span class="text-ocean-400">Tuju</span></span>
+                            <span class="block text-[10px] font-semibold uppercase tracking-widest text-amber-400 -mt-1">Tour & Travel</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Mewujudkan pengalaman perjalanan tak terlupakan ke seluruh penjuru Nusantara dan destinasi impian dunia dengan pelayanan sepenuh hati.
+                    </p>
+                    <div class="flex gap-3 pt-1">
+                        <a href="#beranda" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-ocean-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#beranda" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-ocean-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#beranda" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-ocean-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#beranda" class="hover:text-ocean-400 transition-colors">Beranda</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-ocean-400 transition-colors">Katalog Paket Wisata</a></li>
+                        <li><a href="#destinasi-populer" class="hover:text-ocean-400 transition-colors">Destinasi Populer</a></li>
+                        <li><a href="#keunggulan" class="hover:text-ocean-400 transition-colors">Mengapa Memilih Kami</a></li>
+                        <li><button onclick="openCheckBookingModal()" class="hover:text-ocean-400 transition-colors">Cek Status Booking</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-ocean-400 mt-1"></i>
+                            <span>Jl. Sudirman Kav. 45, Jakarta Selatan, Indonesia</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-ocean-400"></i>
+                            <span>+62 812-8899-7766</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-ocean-400"></i>
+                            <span>info@titiktuju.id</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-instagram text-ocean-400"></i>
+                            <span>@titiktuju.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Info Promo & Diskon</h4>
+                    <p class="text-sm text-slate-400 mb-4">Dapatkan penawaran harga khusus early-bird langsung di kotak masuk Anda.</p>
+                    <form onsubmit="handleNewsletter(event)" class="space-y-2.5">
+                        <input type="email" id="newsletter-email" required placeholder="Masukkan email Anda..." 
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-ocean-500">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-500 text-white font-semibold text-sm transition-colors cursor-pointer">
+                            Berlangganan
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="hidden text-xs text-emerald-400 mt-2 font-medium"></p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Titik Tuju Tour & Travel. Hak Cipta Dilindungi.</p>
+                <div class="flex gap-6">
+                    <a href="#beranda" class="hover:text-slate-300">Syarat & Ketentuan</a>
+                    <a href="#beranda" class="hover:text-slate-300">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. MODAL DETAIL PAKET & PEMESANAN ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative">
+                
+                <!-- Tombol Tutup Modal -->
+                <button onclick="closeBookingModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 shadow-md flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <!-- Konten Utama Modal (Detail & Form) -->
+                <div id="modal-detail-view" class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Kolom Kiri: Informasi Detail & Itinerary -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+                        <!-- Switcher Tab Foto vs Video Cinematic -->
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                                <button type="button" id="media-tab-photo" onclick="switchModalMedia('photo')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-700 shadow-xs transition-all cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-regular fa-image"></i> Foto Destinasi
+                                </button>
+                                <button type="button" id="media-tab-video" onclick="switchModalMedia('video')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-ocean-700 transition-all cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-film text-rose-500"></i> Video Cinematic
+                                </button>
+                            </div>
+                            <span id="modal-category" class="px-3 py-1 rounded-lg bg-ocean-600 text-white text-xs font-bold shadow-xs"></span>
+                        </div>
+
+                        <!-- Container Foto Destinasi -->
+                        <div id="modal-photo-container" class="relative h-56 sm:h-64 rounded-2xl overflow-hidden mb-5 group">
+                            <img id="modal-img" src="" alt="Paket Wisata" class="w-full h-full object-cover">
+                            <button type="button" onclick="switchModalMedia('video')" class="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+                                <span class="px-4 py-2 rounded-full bg-white/95 text-slate-900 font-bold text-xs shadow-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-play text-rose-600"></i> Tonton Video Cinematic
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Container Video Cinematic -->
+                        <div id="modal-video-container" class="hidden relative h-56 sm:h-64 rounded-2xl overflow-hidden mb-5 bg-slate-950 shadow-inner">
+                            <video id="modal-video" class="w-full h-full object-cover" controls loop muted playsinline poster="">
+                                <source id="modal-video-src" src="" type="video/mp4">
+                                Browser Anda tidak mendukung pemutaran video.
+                            </video>
+                            <iframe id="modal-video-embed" class="hidden absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <div class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                                <span id="modal-video-caption">Cinematic Preview</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-500 mb-2">
+                            <span><i class="fa-solid fa-star text-amber-400 mr-1"></i> <span id="modal-rating"></span></span>
+                            <span>•</span>
+                            <span><i class="fa-regular fa-clock text-ocean-600 mr-1"></i> <span id="modal-duration"></span></span>
+                            <span>•</span>
+                            <span><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i> <span id="modal-location"></span></span>
+                        </div>
+
+                        <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 mb-3"></h3>
+                        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+
+                        <!-- Itinerary Harian -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-800 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-route text-ocean-600"></i> Rencana Perjalanan (Itinerary)
+                            </h4>
+                            <div id="modal-itinerary" class="space-y-3 border-l-2 border-ocean-200 pl-4 ml-1.5">
+                                <!-- Diisi JS -->
+                            </div>
+                        </div>
+
+                        <!-- Termasuk & Tidak Termasuk -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                            <div>
+                                <h5 class="text-xs font-extrabold uppercase text-emerald-700 mb-2">Termasuk Paket</h5>
+                                <ul id="modal-included" class="space-y-1.5 text-xs text-slate-600"></ul>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-extrabold uppercase text-rose-600 mb-2">Tidak Termasuk</h5>
+                                <ul id="modal-excluded" class="space-y-1.5 text-xs text-slate-600"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Form Pemesanan Real-time (Multi-Langkah) -->
+                    <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-8 border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+                        <!-- Indikator Langkah Pemesanan -->
+                        <div class="flex items-center gap-2 mb-5 pb-3 border-b border-slate-200">
+                            <div id="step-indicator-1" class="flex items-center gap-1.5 text-xs font-extrabold text-ocean-700">
+                                <span class="w-5 h-5 rounded-full bg-ocean-600 text-white flex items-center justify-center text-[11px]">1</span>
+                                <span>Data Pemesan</span>
+                            </div>
+                            <div class="flex-1 h-0.5 bg-slate-200" id="step-connector"></div>
+                            <div id="step-indicator-2" class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                                <span id="step-badge-2" class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[11px]">2</span>
+                                <span>Pembayaran</span>
+                            </div>
+                        </div>
+
+                        <!-- LANGKAH 1: FORM DATA PEMESAN -->
+                        <div id="booking-step-1">
+                            <h4 class="text-lg font-extrabold text-slate-900 mb-1">Data Pemesan</h4>
+                            <p class="text-xs text-slate-500 mb-4">Lengkapi data peserta untuk melanjutkan ke pembayaran.</p>
+
+                            <form id="booking-form" onsubmit="goToPaymentStep(event)" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+                                    <input type="text" id="book-name" required placeholder="Masukkan nama sesuai KTP/Paspor" 
+                                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
+                                        <input type="email" id="book-email" required placeholder="nama@email.com" 
+                                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp *</label>
+                                        <input type="tel" id="book-phone" required placeholder="081234567890" 
+                                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Tgl Berangkat *</label>
+                                        <input type="date" id="book-date" required 
+                                               class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Peserta *</label>
+                                        <input type="number" id="book-pax" min="1" max="50" value="2" required oninput="updateTotalPrice()"
+                                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Khusus (Opsional)</label>
+                                    <textarea id="book-notes" rows="2" placeholder="Contoh: Alergi makanan, request kamar twin, dll."
+                                              class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-ocean-500"></textarea>
+                                </div>
+
+                                <!-- Rincian Kalkulasi Harga -->
+                                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                                    <div class="flex justify-between text-xs text-slate-500">
+                                        <span>Harga per orang</span>
+                                        <span id="calc-unit-price" class="font-semibold text-slate-700">Rp 0</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-500">
+                                        <span>Jumlah peserta</span>
+                                        <span id="calc-pax-count" class="font-semibold text-slate-700">2 Orang</span>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
+                                        <span class="text-xs font-bold text-slate-800">Total Tagihan</span>
+                                        <span id="calc-total-price" class="text-base font-extrabold text-ocean-700">Rp 0</span>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-ocean-600 to-sky-600 hover:from-ocean-700 hover:to-sky-700 text-white font-bold text-sm shadow-lg shadow-ocean-600/25 transition-all cursor-pointer flex items-center justify-center gap-2">
+                                    <span>Lanjut ke Pembayaran</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- LANGKAH 2: PILIH METODE PEMBAYARAN -->
+                        <div id="booking-step-2" class="hidden space-y-4">
+                            <div>
+                                <h4 class="text-lg font-extrabold text-slate-900">Metode Pembayaran</h4>
+                                <p class="text-xs text-slate-500">Pilih metode pembayaran yang paling nyaman untuk Anda.</p>
+                            </div>
+
+                            <!-- Ringkasan Singkat Pesanan -->
+                            <div class="bg-white p-3.5 rounded-2xl border border-ocean-200 space-y-1 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Paket:</span>
+                                    <span id="pay-summary-pkg" class="font-bold text-slate-800 text-right max-w-[65%] truncate"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Jadwal & Peserta:</span>
+                                    <span id="pay-summary-meta" class="font-semibold text-slate-700"></span>
+                                </div>
+                                <div class="flex justify-between pt-1.5 mt-1.5 border-t border-slate-100 items-center">
+                                    <span class="font-bold text-slate-700">Total Pembayaran:</span>
+                                    <span id="pay-summary-total" class="text-base font-extrabold text-sunset-600"></span>
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Metode Pembayaran -->
+                            <div class="space-y-2.5">
+                                <!-- Opsi 1: Virtual Account -->
+                                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                                    <label class="flex items-center justify-between p-3 cursor-pointer hover:bg-slate-50">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="radio" name="payment-method" value="VA" checked onchange="selectPaymentCategory('VA')" class="text-ocean-600 focus:ring-ocean-500">
+                                            <i class="fa-solid fa-building-columns text-ocean-600"></i>
+                                            <span class="text-xs font-bold text-slate-800">Transfer Bank / Virtual Account</span>
+                                        </div>
+                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-ocean-50 text-ocean-700">Otomatis</span>
+                                    </label>
+                                    <div id="pay-panel-VA" class="px-3 pb-3 pt-1 border-t border-slate-100 bg-slate-50/60 space-y-2.5">
+                                        <div class="grid grid-cols-4 gap-1.5">
+                                            <button type="button" onclick="selectBankVA('BCA', '8801081288997766')" class="va-bank-btn active py-1.5 px-2 rounded-lg border-2 border-ocean-600 bg-ocean-50 text-ocean-800 font-extrabold text-[11px] cursor-pointer">BCA</button>
+                                            <button type="button" onclick="selectBankVA('Mandiri', '8902208128899776')" class="va-bank-btn py-1.5 px-2 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-[11px] cursor-pointer">Mandiri</button>
+                                            <button type="button" onclick="selectBankVA('BNI', '8808081288997766')" class="va-bank-btn py-1.5 px-2 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-[11px] cursor-pointer">BNI</button>
+                                            <button type="button" onclick="selectBankVA('BRI', '2621508128899776')" class="va-bank-btn py-1.5 px-2 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-[11px] cursor-pointer">BRI</button>
+                                        </div>
+                                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                                            <div>
+                                                <span id="va-bank-label" class="block text-[10px] text-slate-400 font-semibold">Nomor Virtual Account BCA</span>
+                                                <span id="va-number-display" class="font-mono font-extrabold text-sm text-slate-900 tracking-wider">8801081288997766</span>
+                                            </div>
+                                            <button type="button" onclick="copyVANumber()" class="px-2.5 py-1.5 rounded-lg bg-ocean-50 hover:bg-ocean-600 text-ocean-700 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">
+                                                <i class="fa-regular fa-copy mr-1"></i><span id="va-copy-text">Salin</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Opsi 2: QRIS -->
+                                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                                    <label class="flex items-center justify-between p-3 cursor-pointer hover:bg-slate-50">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="radio" name="payment-method" value="QRIS" onchange="selectPaymentCategory('QRIS')" class="text-ocean-600 focus:ring-ocean-500">
+                                            <i class="fa-solid fa-qrcode text-ocean-600"></i>
+                                            <span class="text-xs font-bold text-slate-800">QRIS (Semua E-Wallet & M-Banking)</span>
+                                        </div>
+                                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Instan</span>
+                                    </label>
+                                    <div id="pay-panel-QRIS" class="hidden px-3 pb-3 pt-2 border-t border-slate-100 bg-slate-50/60 text-center">
+                                        <div class="inline-block p-2.5 bg-white rounded-xl border border-slate-200 shadow-xs">
+                                            <!-- Simulasi QR Code SVG -->
+                                            <svg class="w-28 h-28 mx-auto text-slate-900" viewBox="0 0 100 100" fill="currentColor">
+                                                <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                                                <rect x="17" y="17" width="11" height="11"/>
+                                                <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                                                <rect x="72" y="17" width="11" height="11"/>
+                                                <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                                                <rect x="17" y="72" width="11" height="11"/>
+                                                <rect x="45" y="12" width="8" height="8"/><rect x="45" y="28" width="8" height="14"/>
+                                                <rect x="12" y="45" width="14" height="8"/><rect x="34" y="45" width="18" height="8"/>
+                                                <rect x="62" y="45" width="10" height="10"/><rect x="78" y="45" width="10" height="16"/>
+                                                <rect x="45" y="65" width="12" height="8"/><rect x="65" y="68" width="10" height="20"/>
+                                                <rect x="80" y="75" width="10" height="13"/><rect x="45" y="80" width="14" height="8"/>
+                                            </svg>
+                                        </div>
+                                        <p class="text-[11px] font-bold text-slate-700 mt-1.5">NMID: ID1026008899776 • Titik Tuju Travel</p>
+                                        <p class="text-[10px] text-slate-500">Scan menggunakan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Opsi 3: E-Wallet -->
+                                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                                    <label class="flex items-center justify-between p-3 cursor-pointer hover:bg-slate-50">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="radio" name="payment-method" value="EWALLET" onchange="selectPaymentCategory('EWALLET')" class="text-ocean-600 focus:ring-ocean-500">
+                                            <i class="fa-solid fa-wallet text-ocean-600"></i>
+                                            <span class="text-xs font-bold text-slate-800">E-Wallet (GoPay, OVO, DANA, ShopeePay)</span>
+                                        </div>
+                                    </label>
+                                    <div id="pay-panel-EWALLET" class="hidden px-3 pb-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-2">
+                                        <div class="grid grid-cols-2 gap-1.5">
+                                            <button type="button" onclick="selectEwallet('GoPay')" class="ewallet-btn active py-1.5 px-2.5 rounded-lg border-2 border-ocean-600 bg-ocean-50 text-ocean-800 font-bold text-xs cursor-pointer">GoPay</button>
+                                            <button type="button" onclick="selectEwallet('OVO')" class="ewallet-btn py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold text-xs cursor-pointer">OVO</button>
+                                            <button type="button" onclick="selectEwallet('DANA')" class="ewallet-btn py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold text-xs cursor-pointer">DANA</button>
+                                            <button type="button" onclick="selectEwallet('ShopeePay')" class="ewallet-btn py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold text-xs cursor-pointer">ShopeePay</button>
+                                        </div>
+                                        <input type="tel" id="ewallet-phone" placeholder="Nomor HP akun E-Wallet (opsional)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                    </div>
+                                </div>
+
+                                <!-- Opsi 4: Kartu Kredit / Debit -->
+                                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                                    <label class="flex items-center justify-between p-3 cursor-pointer hover:bg-slate-50">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="radio" name="payment-method" value="CARD" onchange="selectPaymentCategory('CARD')" class="text-ocean-600 focus:ring-ocean-500">
+                                            <i class="fa-regular fa-credit-card text-ocean-600"></i>
+                                            <span class="text-xs font-bold text-slate-800">Kartu Kredit / Debit (Visa, Mastercard)</span>
+                                        </div>
+                                    </label>
+                                    <div id="pay-panel-CARD" class="hidden px-3 pb-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-2">
+                                        <input type="text" id="card-number" maxlength="19" placeholder="Nomor Kartu (16 digit)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <input type="text" id="card-expiry" maxlength="5" placeholder="MM/YY" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                            <input type="password" id="card-cvv" maxlength="4" placeholder="CVV" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                                        </div>
+                                        <p id="card-error-msg" class="hidden text-[11px] text-rose-600 font-semibold"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tombol Navigasi Langkah 2 -->
+                            <div class="pt-2 flex flex-col gap-2">
+                                <button type="button" onclick="confirmPaymentAndBook()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sunset-500 to-orange-500 hover:from-sunset-600 hover:to-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all cursor-pointer flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span>Konfirmasi & Selesaikan Pembayaran</span>
+                                </button>
+                                <button type="button" onclick="backToDataStep()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 font-semibold text-xs transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Data Pemesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tampilan Bukti Konfirmasi Pemesanan (Setelah Submit) -->
+                <div id="modal-success-view" class="hidden p-8 sm:p-10 text-center max-w-xl mx-auto">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">Pemesanan & Pembayaran Diproses!</h3>
+                    <p class="text-sm text-slate-600 mt-1">Simpan kode booking di bawah ini untuk memantau status perjalanan Anda melalui menu <strong>Cek Pesanan</strong>.</p>
+
+                    <div class="mt-6 bg-ocean-50 border-2 border-dashed border-ocean-300 rounded-2xl p-5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-ocean-700">Kode Booking Anda</span>
+                        <div class="flex items-center justify-center gap-3 mt-1">
+                            <span id="conf-code" class="text-2xl sm:text-3xl font-extrabold tracking-widest text-slate-900">TTJ-88291</span>
+                            <button onclick="copyBookingCode()" title="Salin Kode" class="px-3 py-1.5 rounded-lg bg-white border border-ocean-200 text-ocean-700 hover:bg-ocean-600 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1"></i> Salin
+                            </button>
+                        </div>
+                        <span id="copy-feedback" class="hidden text-xs text-emerald-600 font-semibold mt-1 block">Kode berhasil disalin!</span>
+                    </div>
+
+                    <div class="mt-6 bg-slate-50 rounded-2xl p-5 text-left text-sm space-y-2.5 border border-slate-100">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Paket Wisata:</span>
+                            <span id="conf-package" class="font-bold text-slate-800 text-right"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Nama Pemesan:</span>
+                            <span id="conf-name" class="font-semibold text-slate-800"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Tanggal Keberangkatan:</span>
+                            <span id="conf-date" class="font-semibold text-slate-800"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Jumlah Peserta:</span>
+                            <span id="conf-pax" class="font-semibold text-slate-800"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Metode Pembayaran:</span>
+                            <span id="conf-payment-method" class="font-bold text-ocean-700 text-right"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Status Pembayaran:</span>
+                            <span id="conf-payment-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800"></span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-slate-200">
+                            <span class="font-bold text-slate-700">Total Tagihan:</span>
+                            <span id="conf-total" class="font-extrabold text-ocean-700"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                        <button onclick="closeBookingModal()" class="px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm transition-colors cursor-pointer">
+                            Selesai & Kembali
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CEK PESANAN (DARI NAVBAR) ==================== -->
+    <div id="check-booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+                <button onclick="closeCheckBookingModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="w-12 h-12 rounded-2xl bg-ocean-100 text-ocean-600 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">Cek Status Pesanan</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-5">Masukkan kode booking Anda (contoh: <span class="font-mono font-bold text-slate-700">TTJ-20261</span> atau kode pemesanan baru Anda).</p>
+
+                <form onsubmit="handleCheckBooking(event)" class="space-y-4">
+                    <div>
+                        <input type="text" id="check-code-input" required placeholder="Masukkan Kode Booking (misal: TTJ-20261)" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-sm transition-colors cursor-pointer">
+                        Periksa Pesanan
+                    </button>
+                </form>
+
+                <!-- Hasil Cek Pesanan -->
+                <div id="check-booking-result" class="hidden mt-5 p-4 rounded-2xl border text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. DATA PAKET WISATA (12 Paket Lengkap Domestik & Internasional)
+        const tourPackages = [
+            {
+                id: 'raja-ampat',
+                title: 'Eksplorasi Raja Ampat 4H3M',
+                location: 'Papua Barat',
+                category: 'Pantai & Bahari',
+                duration: '4 Hari 3 Malam',
+                price: 6850000,
+                rating: 4.9,
+                reviews: 128,
+                image: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-beautiful-tropical-island-42923-large.mp4',
+                videoCaption: 'Cinematic Aerial • Gugusan Pulau Karst & Laut Kristal Raja Ampat',
+                facilities: ['Speedboat Private', 'Resort Tepi Pantai', 'Alat Snorkeling'],
+                description: 'Saksikan keajaiban gugusan pulau karst Wayag dan Piaynemo serta keindahan terumbu karang terkaya di dunia langsung dari jantung Raja Ampat.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan Bandara Sorong, penyeberangan ke Waisai, check-in resort & santai sore.' },
+                    { day: 'Hari 2', detail: 'Island hopping ke puncak bukit Piaynemo, Telaga Bintang, dan snorkeling di Yenbuba.' },
+                    { day: 'Hari 3', detail: 'Eksplorasi Pasir Timbul Mansuar, Desa Wisata Arborek, dan melihat Manta Ray.' },
+                    { day: 'Hari 4', detail: 'Belanja oleh-oleh khas Papua dan pengantaran kembali ke Bandara Sorong.' }
+                ],
+                included: ['Penginapan 3 malam (AC)', 'Speedboat selama tur', 'Makan 9x sesuai jadwal', 'Tiket masuk & PIN Raja Ampat', 'Dokumentasi Underwater'],
+                excluded: ['Tiket pesawat PP ke Sorong', 'Pengeluaran pribadi', 'Tipping pemandu']
+            },
+            {
+                id: 'labuan-bajo',
+                title: 'Pesona Labuan Bajo & Komodo 3H2M',
+                location: 'Nusa Tenggara Timur',
+                category: 'Pantai & Bahari',
+                duration: '3 Hari 2 Malam',
+                price: 3450000,
+                rating: 4.9,
+                reviews: 215,
+                image: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-sailing-boat-on-the-sea-at-sunset-41655-large.mp4',
+                videoCaption: 'Cinematic Sailing • Pelayaran Phinisi & Senja Labuan Bajo',
+                facilities: ['Sailing Kapal Phinisi', 'Fullboard Meals', 'Dokumentasi Drone'],
+                description: 'Berlayar mengarungi Taman Nasional Komodo menggunakan kapal Phinisi mewah. Mendaki Pulau Padar saat matahari terbit dan berenang di Pink Beach.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan Bandara Komodo, berlayar menuju Pulau Kelor, Manjarite, dan sunset Kalong.' },
+                    { day: 'Hari 2', detail: 'Sunrise trekking di Pulau Padar, Pink Beach, melihat Komodo di Pulau Loh Liang, dan Taka Makassar.' },
+                    { day: 'Hari 3', detail: 'Snorkeling bersama penyu di Pulau Kanawa dan kembali ke pelabuhan Labuan Bajo.' }
+                ],
+                included: ['Kabin kapal Phinisi 3H2M', 'Makan 7x + Kopi/Teh sepuasnya', 'Peralatan snorkeling', 'Dokumentasi Drone & Kamera'],
+                excluded: ['Tiket pesawat PP', 'Tiket masuk TN Komodo (WNI/WNA)', 'Asuransi perjalanan']
+            },
+            {
+                id: 'bromo-ijen',
+                title: 'Sunrise Bromo & Kawah Ijen 3H2M',
+                location: 'Jawa Timur',
+                category: 'Pegunungan & Alam',
+                duration: '3 Hari 2 Malam',
+                price: 1850000,
+                rating: 4.8,
+                reviews: 340,
+                image: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-sunrise-over-the-mountains-and-clouds-41569-large.mp4',
+                videoCaption: 'Cinematic Sunrise • Lautan Awan & Kaldera Pegunungan Bromo',
+                facilities: ['Jeep 4x4 Bromo', 'Hotel Nyaman', 'Masker Gas Ijen'],
+                description: 'Petualangan epik mengejar Golden Sunrise di Penanjakan Bromo dan fenomena langka api biru (Blue Fire) di Kawah Ijen Banyuwangi.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan di Malang/Surabaya, perjalanan menuju kawasan Bromo, check-in hotel.' },
+                    { day: 'Hari 2', detail: 'Jeep 4x4 menuju Penanjakan Sunrise, Kawah Bromo, Pasir Berbisik, lanjut menuju Banyuwangi.' },
+                    { day: 'Hari 3', detail: 'Midnight trekking Kawah Ijen melihat Blue Fire, kembali ke hotel & drop-off Surabaya/Banyuwangi.' }
+                ],
+                included: ['Transportasi AC & Jeep Bromo', 'Hotel 2 malam', 'Tiket masuk Bromo & Ijen', 'Pemandu lokal & masker gas'],
+                excluded: ['Makan siang & malam', 'Sewa kuda di Bromo', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'yogya-borobudur',
+                title: 'Budaya Yogyakarta & Borobudur 3H2M',
+                location: 'DI Yogyakarta & Magelang',
+                category: 'Budaya & Sejarah',
+                duration: '3 Hari 2 Malam',
+                price: 1650000,
+                rating: 4.9,
+                reviews: 192,
+                image: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-ancient-temple-in-the-middle-of-the-jungle-43540-large.mp4',
+                videoCaption: 'Cinematic Heritage • Kemegahan Candi & Warisan Budaya Jawa',
+                facilities: ['Hotel Bintang 4', 'Private Car', 'Kuliner Khas Yogya'],
+                description: 'Selami kekayaan warisan budaya Jawa mulai dari kemegahan Candi Borobudur, Keraton Yogyakarta, hingga suasana malam romantis di Malioboro.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Tiba di Yogyakarta, wisata Candi Prambanan, Tebing Breksi, dan makan malam di Bukit Bintang.' },
+                    { day: 'Hari 2', detail: 'Eksplorasi Candi Borobudur, Svargabumi, Lava Tour Merapi, dan belanja batik di Malioboro.' },
+                    { day: 'Hari 3', detail: 'Kunjungan Keraton Yogyakarta, Taman Sari, pusat oleh-oleh Bakpia, dan transfer bandara/stasiun.' }
+                ],
+                included: ['Hotel Bintang 4 (2 malam)', 'Mobil private + Driver + BBM', 'Tiket masuk semua objek wisata', 'Sarapan hotel & 2x makan siang'],
+                excluded: ['Tiket kereta/pesawat PP', 'Tiket naik struktur Candi Borobudur', 'Belanja pribadi']
+            },
+            {
+                id: 'nusa-penida',
+                title: 'Liburan Eksotis Nusa Penida Bali 3H2M',
+                location: 'Bali',
+                category: 'Pantai & Bahari',
+                duration: '3 Hari 2 Malam',
+                price: 2290000,
+                rating: 4.8,
+                reviews: 276,
+                image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-waves-crashing-on-the-cliffs-of-a-beach-42921-large.mp4',
+                videoCaption: 'Cinematic Cliff • Tebing Samudra & Pantai Eksotis Nusa Penida',
+                facilities: ['Tiket Fastboat PP', 'Private Tour Car', 'Hotel + Pool'],
+                description: 'Jelajahi tebing ikonik Kelingking Beach, Diamond Beach, dan keindahan alam Nusa Penida bagian Barat serta Timur dengan layanan private tour.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penyeberangan fastboat dari Sanur, tur Nusa Penida Barat: Kelingking Beach, Broken Beach & Angel Billabong.' },
+                    { day: 'Hari 2', detail: 'Tur Nusa Penida Timur: Diamond Beach, Atuh Beach, Rumah Pohon Molenteng & Bukit Teletubbies.' },
+                    { day: 'Hari 3', detail: 'Snorkeling di Crystal Bay, kembali ke Sanur, dan pengantaran ke Bandara Ngurah Rai.' }
+                ],
+                included: ['Tiket Fastboat Sanur - Penida PP', 'Hotel 2 malam + Sarapan', 'Private Car selama di Penida', 'Tiket masuk wisata & makan siang'],
+                excluded: ['Tiket pesawat ke Bali', 'Makan malam', 'Retribusi daerah Rp 25.000']
+            },
+            {
+                id: 'jepang-sakura',
+                title: 'Tur Musim Semi Jepang Tokyo-Kyoto 6H5M',
+                location: 'Tokyo - Mt. Fuji - Kyoto',
+                category: 'Internasional',
+                duration: '6 Hari 5 Malam',
+                price: 15900000,
+                rating: 5.0,
+                reviews: 94,
+                image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-cherry-blossom-trees-in-full-bloom-42886-large.mp4',
+                videoCaption: 'Cinematic Spring • Mekarnya Bunga Sakura & Pesona Jepang',
+                facilities: ['Hotel Bintang 3/4', 'Tiket Shinkansen', 'Tour Leader Indonesia'],
+                description: 'Nikmati keindahan mekarnya bunga Sakura di Jepang! Mengunjungi Asakusa Tokyo, Gunung Fuji, hingga kuil klasik Fushimi Inari di Kyoto.',
+                itinerary: [
+                    { day: 'Hari 1-2', detail: 'Tiba di Tokyo, city tour Asakusa Sensoji Temple, Shibuya Crossing, dan Harajuku.' },
+                    { day: 'Hari 3', detail: 'Wisata kawasan Gunung Fuji, Danau Kawaguchiko, dan belanja di Gotemba Premium Outlets.' },
+                    { day: 'Hari 4-5', detail: 'Naik kereta cepat Shinkansen ke Kyoto, mengunjungi Fushimi Inari, Arashiyama Bamboo & Osaka Dotonbori.' },
+                    { day: 'Hari 6', detail: 'Waktu bebas di Osaka dan pengantaran menuju Bandara Internasional Kansai.' }
+                ],
+                included: ['Hotel 5 malam + Sarapan', 'Tiket kereta cepat Shinkansen', 'Private bus & Tour Leader dari Indonesia', 'Tiket masuk destinasi'],
+                excluded: ['Tiket pesawat Internasional PP', 'Visa Jepang', 'Tipping guide & driver']
+            },
+            {
+                id: 'lombok-gili',
+                title: 'Eksplorasi Lombok & Gili Trawangan 4H3M',
+                location: 'Nusa Tenggara Barat',
+                category: 'Pantai & Bahari',
+                duration: '4 Hari 3 Malam',
+                price: 3850000,
+                rating: 4.9,
+                reviews: 164,
+                image: 'https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-turquoise-water-of-a-tropical-beach-42919-large.mp4',
+                videoCaption: 'Cinematic Island • Perairan Pirus & Pasir Putih Gili Trawangan',
+                facilities: ['Private Boat 3 Gili', 'Resort Tepi Pantai', 'Alat Snorkeling'],
+                description: 'Nikmati pesona bahari Gili Trawangan, Gili Meno, dan Gili Air dengan air sejernih kristal, berpadu wisata budaya Desa Sasak Sade dan Pantai Tanjung Aan.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan Bandara Lombok, kunjungan Desa Adat Sade, Pantai Kuta Mandalika & Bukit Merese.' },
+                    { day: 'Hari 2', detail: 'Private boat snorkeling 3 Gili (Trawangan, Meno, Air), melihat patung bawah laut & penyu hijau.' },
+                    { day: 'Hari 3', detail: 'Bersepeda keliling Gili Trawangan, menikmati sunset ikonik di ayunan pantai & makan malam seafood.' },
+                    { day: 'Hari 4', detail: 'Kembali ke daratan Lombok, belanja mutiara & oleh-oleh khas, lalu pengantaran ke bandara.' }
+                ],
+                included: ['Hotel/Resort 3 malam + Sarapan', 'Private Car & Private Glass-Bottom Boat', 'Alat snorkeling & dokumentasi GoPro', 'Tiket masuk semua destinasi'],
+                excluded: ['Tiket pesawat PP ke Lombok', 'Sewa sepeda di Gili Trawangan', 'Makan malam pribadi']
+            },
+            {
+                id: 'danau-toba',
+                title: 'Pesona Danau Toba & Bukit Holbung 3H2M',
+                location: 'Sumatera Utara',
+                category: 'Pegunungan & Alam',
+                duration: '3 Hari 2 Malam',
+                price: 2650000,
+                rating: 4.8,
+                reviews: 142,
+                image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-lake-surrounded-by-mountains-41566-large.mp4',
+                videoCaption: 'Cinematic Highlands • Panorama Kaldera & Perbukitan Danau Toba',
+                facilities: ['Ferry ke Samosir', 'Hotel View Danau', 'Air Terjun Sipiso-piso'],
+                description: 'Saksikan kemegahan kaldera vulkanik terbesar di dunia dari puncak Bukit Holbung, Pulau Samosir, Air Terjun Sipiso-piso, hingga budaya Batak di Desa Tomok.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan Bandara Kualanamu, singgah di Pematangsiantar, Parapat & penyeberangan ferry ke Pulau Samosir.' },
+                    { day: 'Hari 2', detail: 'Wisata Desa Tomok, Makam Raja Sidabutar, Menara Pandang Tele, dan panorama epik Bukit Holbung.' },
+                    { day: 'Hari 3', detail: 'Kunjungan Air Terjun Sipiso-piso, Bukit Simarjarunjung, wisata buah Berastagi & kembali ke Medan.' }
+                ],
+                included: ['Hotel 2 malam (Samosir & Berastagi)', 'Transportasi AC + Driver ramah', 'Tiket penyeberangan Ferry PP', 'Sarapan & 3x makan siang khas lokal'],
+                excluded: ['Tiket pesawat PP ke Medan', 'Makan malam', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'belitung-laskar-pelangi',
+                title: 'Jelajah Pulau Belitung & Laskar Pelangi 3H2M',
+                location: 'Bangka Belitung',
+                category: 'Pantai & Bahari',
+                duration: '3 Hari 2 Malam',
+                price: 2950000,
+                rating: 4.9,
+                reviews: 187,
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-clear-blue-water-and-rocks-on-the-beach-42920-large.mp4',
+                videoCaption: 'Cinematic Coastline • Formasi Batu Granit & Laut Jernih Belitung',
+                facilities: ['Island Hopping Boat', 'Mie Belitung & Kopi', 'Museum Kata'],
+                description: 'Eksplorasi gugusan batu granit raksasa di Pantai Tanjung Tinggi, mercusuar bersejarah Pulau Lengkuas, hingga napak tilas Laskar Pelangi di Belitung Timur.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Tiba di Tanjung Pandan, mencicipi Mie Belitung, wisata Pantai Tanjung Tinggi & sunset Tanjung Pendam.' },
+                    { day: 'Hari 2', detail: 'Island hopping ke Pulau Pasir, Pulau Batu Berlayar, Pulau Lengkuas (naik mercusuar) & snorkeling.' },
+                    { day: 'Hari 3', detail: 'Tur Belitung Timur: SD Muhammadiyah Laskar Pelangi, Museum Kata Andrea Hirata, Danau Kaolin & ke bandara.' }
+                ],
+                included: ['Hotel Bintang 3/4 (2 malam)', 'Boat tradisional Island Hopping + Life jacket', 'Transportasi AC & Pemandu lokal', 'Makan sesuai jadwal + 1x Kopi Kong Djie'],
+                excluded: ['Tiket pesawat PP ke Belitung', 'Tiket masuk Museum Kata', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'korea-autumn',
+                title: 'Tur Autumn Korea Selatan: Seoul & Nami Island 5H4M',
+                location: 'Seoul - Nami Island - Gyeonggi',
+                category: 'Internasional',
+                duration: '5 Hari 4 Malam',
+                price: 11900000,
+                rating: 4.9,
+                reviews: 118,
+                image: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-autumn-trees-in-a-park-42882-large.mp4',
+                videoCaption: 'Cinematic Autumn • Nuansa Musim Gugur Seoul & Nami Island',
+                facilities: ['Sewa Hanbok Gratis', 'Tiket Ferry Nami', 'Tour Leader Indonesia'],
+                description: 'Rasakan romantisnya musim gugur di Korea Selatan dengan deretan pohon ginkgo keemasan di Nami Island, berfoto memakai Hanbok di Istana Gyeongbokgung, serta wisata kuliner Myeongdong.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Tiba di Bandara Incheon, kunjungan Songwol-dong Fairy Tale Village & check-in hotel di Seoul.' },
+                    { day: 'Hari 2', detail: 'Menjelajahi Nami Island dengan panorama daun musim gugur, Petite France & Garden of Morning Calm.' },
+                    { day: 'Hari 3', detail: 'Pengalaman memakai Hanbok di Gyeongbokgung Palace, Bukchon Hanok Village & belanja di Myeongdong.' },
+                    { day: 'Hari 4', detail: 'Kunjungan N Seoul Tower (Love Locks), Hongdae Street & bebas berbelanja di Dongdaemun.' },
+                    { day: 'Hari 5', detail: 'Singgah di toko suvenir lokal Korea dan pengantaran menuju Bandara Internasional Incheon.' }
+                ],
+                included: ['Hotel Bintang 3/4 di Seoul (4 malam)', 'Private Bus & Tour Leader berbahasa Indonesia', 'Tiket masuk destinasi & sewa Hanbok', 'Sarapan hotel & 4x makan siang/malam'],
+                excluded: ['Tiket pesawat Internasional PP', 'Visa Korea Selatan', 'Tipping guide & driver']
+            },
+            {
+                id: 'swiss-alpen',
+                title: 'Swiss & Pegunungan Alpen Klasik 7H6M',
+                location: 'Zurich - Lucerne - Interlaken - Zermatt',
+                category: 'Internasional',
+                duration: '7 Hari 6 Malam',
+                price: 26500000,
+                rating: 5.0,
+                reviews: 76,
+                image: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-snowy-mountain-peaks-in-winter-41572-large.mp4',
+                videoCaption: 'Cinematic Alps • Puncak Salju Abadi & Lembah Pegunungan Swiss',
+                facilities: ['Swiss Travel Pass', 'Kereta Jungfraujoch', 'Hotel Bintang 4'],
+                description: 'Perjalanan impian melintasi lanskap pegunungan Alpen bersalju, danau sebening cermin di Lucerne dan Brienz, puncak tertinggi Eropa Jungfraujoch, hingga desa bebas polusi Zermatt.',
+                itinerary: [
+                    { day: 'Hari 1-2', detail: 'Tiba di Zurich, eksplorasi kota tua Lucerne, Chapel Bridge, Danau Lucerne & Gunung Pilatus.' },
+                    { day: 'Hari 3-4', detail: 'Menuju Interlaken, naik kereta panorama ke Jungfraujoch (Top of Europe) & desa indah Lauterbrunnen.' },
+                    { day: 'Hari 5-6', detail: 'Perjalanan menuju Zermatt menyaksikan megahnya puncak Matterhorn & wisata tepi danau di Montreux/Geneva.' },
+                    { day: 'Hari 7', detail: 'Kembali ke Zurich untuk berbelanja cokelat Swiss dan pengantaran ke Bandara Zurich.' }
+                ],
+                included: ['Hotel Bintang 4 (6 malam) + Sarapan Eropa', 'Swiss Travel Pass (Kereta & Bus)', 'Tiket kereta gunung Jungfraujoch', 'Tour Leader pendamping dari Indonesia'],
+                excluded: ['Tiket pesawat Internasional PP', 'Visa Schengen', 'Asuransi perjalanan & tipping']
+            },
+            {
+                id: 'toraja-makassar',
+                title: 'Wisata Budaya Toraja & Makassar 4H3M',
+                location: 'Sulawesi Selatan',
+                category: 'Budaya & Sejarah',
+                duration: '4 Hari 3 Malam',
+                price: 4100000,
+                rating: 4.9,
+                reviews: 109,
+                image: 'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-misty-mountains-and-forest-in-the-morning-41570-large.mp4',
+                videoCaption: 'Cinematic Mist • Negeri di Atas Awan & Budaya Tana Toraja',
+                facilities: ['Hotel Rantepao', 'Pemandu Budaya Lokal', 'Kuliner Coto & Konro'],
+                description: 'Menyelami tradisi leluhur suku Toraja yang mendunia di Kete Kesu dan Lemo, menyaksikan negeri di atas awan Lolai, serta wisata sejarah Benteng Rotterdam di Makassar.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Tiba di Makassar, perjalanan darat menuju Tana Toraja melewati pegunungan indah & singgah di Gunung Nona.' },
+                    { day: 'Hari 2', detail: 'Eksplorasi situs kuburan batu Lemo, Londa, desa adat Tongkonan Kete Kesu & pasar tradisional Rantepao.' },
+                    { day: 'Hari 3', detail: 'Menikmati sunrise negeri di atas awan Lolai, perjalanan kembali ke Makassar & kuliner malam.' },
+                    { day: 'Hari 4', detail: 'Wisata sejarah Fort Rotterdam, Pantai Losari, belanja oleh-oleh khas Makassar & transfer bandara.' }
+                ],
+                included: ['Hotel 3 malam (2 di Toraja, 1 di Makassar)', 'Transportasi Innova/Hiace AC + Driver', 'Pemandu budaya bersertifikat HPI', 'Sarapan hotel & 4x makan siang/malam'],
+                excluded: ['Tiket pesawat PP ke Makassar', 'Pengeluaran pribadi', 'Tipping pemandu & driver']
+            },
+            {
+                id: 'umroh-reguler-9h',
+                title: 'Paket Umroh Reguler Bintang 5 9H8M',
+                location: 'Madinah - Makkah',
+                category: 'Haji & Umroh',
+                duration: '9 Hari 8 Malam',
+                price: 29500000,
+                rating: 5.0,
+                reviews: 312,
+                image: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-mosque-at-sunset-43542-large.mp4',
+                videoCaption: 'Cinematic Spiritual • Kekhusyukan Ibadah di Tanah Suci Makkah & Madinah',
+                facilities: ['Hotel Pelataran Masjid', 'Kereta Cepat Haramain', 'Muthawif Berpengalaman'],
+                description: 'Perjalanan ibadah Umroh yang nyaman dan khusyuk dengan fasilitas hotel bintang 5 dekat pelataran Masjidil Haram dan Masjid Nabawi, dibimbing langsung oleh Ustadz & Muthawif bersertifikat.',
+                itinerary: [
+                    { day: 'Hari 1-3', detail: 'Penerbangan langsung ke Madinah, ibadah di Masjid Nabawi, ziarah Raudhah, Makam Baqi & Masjid Quba.' },
+                    { day: 'Hari 4', detail: 'Persiapan Miqat di Bir Ali, perjalanan menuju Makkah menggunakan Kereta Cepat Haramain & pelaksanaan Umroh pertama.' },
+                    { day: 'Hari 5-7', detail: 'Memperbanyak ibadah di Masjidil Haram, ziarah Jabal Rahmah, Arafah, Mina, Jabal Nur & pelaksanaan Umroh kedua.' },
+                    { day: 'Hari 8-9', detail: 'Thawaf Wada, city tour Jeddah (Corniche & Masjid Terapung) dan penerbangan kembali ke Tanah Air.' }
+                ],
+                included: ['Tiket pesawat PP Direct Flight', 'Visa Umroh & Asuransi Perjalanan', 'Hotel Bintang 5 Makkah & Madinah (Fullboard)', 'Kereta Cepat Haramain & Bus AC Eksekutif', 'Perlengkapan Umroh lengkap & Air Zamzam 5L'],
+                excluded: ['Pembuatan/perpanjangan Paspor', 'Vaksin Meningitis', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'umroh-plus-turki',
+                title: 'Umroh Plus Turki & Cappadocia 12H11M',
+                location: 'Madinah - Makkah - Istanbul - Cappadocia',
+                category: 'Haji & Umroh',
+                duration: '12 Hari 11 Malam',
+                price: 38900000,
+                rating: 5.0,
+                reviews: 185,
+                image: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hot-air-balloons-flying-over-cappadocia-42890-large.mp4',
+                videoCaption: 'Cinematic Journey • Ibadah Tanah Suci & Jejak Peradaban Islam Turki',
+                facilities: ['Direct Turkish Airlines', 'Hotel Bintang 5', 'City Tour Bosphorus'],
+                description: 'Sempurnakan ibadah Umroh di Tanah Suci sekaligus menelusuri jejak kejayaan peradaban Islam di Istanbul dan keindahan lembah Cappadocia bersama Titik Tuju.',
+                itinerary: [
+                    { day: 'Hari 1-4', detail: 'Tiba di Madinah, ibadah di Masjid Nabawi, ziarah kota Madinah, lalu menuju Makkah untuk pelaksanaan rangkaian Umroh.' },
+                    { day: 'Hari 5-7', detail: 'Fokus ibadah di Masjidil Haram, ziarah kota Makkah, dan Thawaf Wada sebelum bertolak menuju Istanbul.' },
+                    { day: 'Hari 8-10', detail: 'Terbang ke Cappadocia, wisata Goreme Valley, Underground City, serta opsi naik Hot Air Balloon saat matahari terbit.' },
+                    { day: 'Hari 11-12', detail: 'Eksplorasi Istanbul: Hagia Sophia, Blue Mosque, Topkapi Palace, Bosphorus Cruise & penerbangan pulang ke Indonesia.' }
+                ],
+                included: ['Tiket pesawat Turkish Airlines PP + Domestik Turki', 'Visa Umroh & Asuransi Perjalanan', 'Hotel Bintang 5 di Makkah, Madinah & Turki', 'Makan 3x sehari menu Nusantara & Lokal', 'Muthawif & Tour Leader profesional'],
+                excluded: ['Tiket naik Hot Air Balloon Cappadocia', 'Pembuatan Paspor', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'haji-furoda-khusus',
+                title: 'Haji Khusus / Furoda VIP Tanpa Antri 26H25M',
+                location: 'Makkah - Madinah - Arafah - Mina',
+                category: 'Haji & Umroh',
+                duration: '26 Hari 25 Malam',
+                price: 285000000,
+                rating: 5.0,
+                reviews: 64,
+                image: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-mosque-at-sunset-43542-large.mp4',
+                videoCaption: 'Cinematic Haji VIP • Pelayanan Eksklusif Tamu Allah di Tanah Suci',
+                facilities: ['Visa Mujamalah Resmi', 'Tenda VIP Maktab 111-114', 'Hotel Bintang 5 Depan Haram'],
+                description: 'Program Haji Khusus langsung berangkat tanpa masa tunggu puluhan tahun menggunakan Visa Haji resmi Kerajaan Arab Saudi, lengkap dengan fasilitas tenda VIP Arafah-Mina dan hotel ring 1.',
+                itinerary: [
+                    { day: 'Hari 1-7', detail: 'Keberangkatan menuju Jeddah/Madinah, ibadah Arbain di Masjid Nabawi, dan pemantapan manasik haji bersama pembimbing.' },
+                    { day: 'Hari 8-14', detail: 'Menuju Makkah, pelaksanaan Umroh Tamattu, dan persiapan puncak ibadah Haji.' },
+                    { day: 'Hari 15-20', detail: 'Puncak Ibadah Haji: Wukuf di tenda ber-AC VIP Arafah, Mabit di Muzdalifah, Lempar Jumrah di Mina (Tenda VIP dekat Jamarat), dan Thawaf Ifadhah.' },
+                    { day: 'Hari 21-26', detail: 'Istirahat & ibadah di Masjidil Haram, Thawaf Wada, city tour Jeddah, dan kepulangan ke Indonesia.' }
+                ],
+                included: ['Visa Haji Resmi (Mujamalah / Khusus)', 'Tiket Pesawat Business/Economy Class PP', 'Hotel Bintang 5 Pelataran Haram & Nabawi', 'Tenda VIP AC Arafah & Mina + Katering 3x sehari', 'Dokter pendamping, Pembimbing Ibadah & Air Zamzam'],
+                excluded: ['Dam Tamattu & Kurban', 'Pengeluaran pribadi jamaah', 'Pembuatan Paspor']
+            },
+            {
+                id: 'banda-neira-maluku',
+                title: 'Eksplorasi Surga Timur Banda Neira 4H3M',
+                location: 'Maluku Tengah',
+                category: 'Pantai & Bahari',
+                duration: '4 Hari 3 Malam',
+                price: 5450000,
+                rating: 4.9,
+                reviews: 98,
+                image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-beautiful-tropical-island-42923-large.mp4',
+                videoCaption: 'Cinematic Maluku • Gunung Api Banda, Benteng Belgica & Lava Flow',
+                facilities: ['Speedboat Ambon-Banda', 'Penginapan Heritage', 'Snorkeling Lava Flow'],
+                description: 'Menyusuri jejak sejarah perdagangan pala dunia, mendaki Benteng Belgica dengan latar Gunung Api Banda yang megah, serta menyelam di taman laut Lava Flow yang memukau.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan Bandara Pattimura Ambon, penyeberangan kapal cepat ke Banda Neira & sunset di Benteng Belgica.' },
+                    { day: 'Hari 2', detail: 'Island hopping Pulau Hatta, snorkeling dinding karang spektakuler & melihat lumba-lumba liar.' },
+                    { day: 'Hari 3', detail: 'Snorkeling di Lava Flow Gunung Api, Pulau Nailaka, Pulau Run, dan tur sejarah Rumah Pengasingan Bung Hatta.' },
+                    { day: 'Hari 4', detail: 'Kunjungan perkebunan pala tradisional, penyeberangan kembali ke Ambon & transfer Bandara Pattimura.' }
+                ],
+                included: ['Tiket Kapal Cepat Ambon - Banda Neira PP', 'Penginapan heritage 3 malam + Sarapan', 'Boat island hopping & alat snorkeling', 'Pemandu lokal & tiket masuk situs sejarah'],
+                excluded: ['Tiket pesawat PP ke Ambon', 'Makan siang & malam', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'sumba-overland',
+                title: 'Petualangan Eksotis Pulau Sumba 4H3M',
+                location: 'Nusa Tenggara Timur',
+                category: 'Pegunungan & Alam',
+                duration: '4 Hari 3 Malam',
+                price: 4350000,
+                rating: 4.9,
+                reviews: 153,
+                image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-green-hills-and-valleys-under-a-cloudy-sky-41568-large.mp4',
+                videoCaption: 'Cinematic Savanna • Hamparan Bukit Wairinding & Pantai Walakiri',
+                facilities: ['Private SUV 4x4', 'Hotel Bintang 3/4', 'Dokumentasi Kamera'],
+                description: 'Jelajahi savana tak berujung di Bukit Wairinding, jernihnya air Laguna Weekuri, desa adat beratap menara Ratenggaro, hingga siluet pohon bakau menari di Pantai Walakiri.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Tiba di Bandara Tambolaka, wisata Rumah Budaya Sumba, Kampung Adat Ratenggaro & Pantai Pero.' },
+                    { day: 'Hari 2', detail: 'Berenang di Danau Air Asin Weekuri, Pantai Mandorak & Air Terjun Lapopu yang eksotis.' },
+                    { day: 'Hari 3', detail: 'Perjalanan ke Sumba Timur: Bukit Wairinding, Air Terjun Tanggedu & golden sunset di Pantai Walakiri.' },
+                    { day: 'Hari 4', detail: 'Menikmati pagi di Bukit Tanau, belanja kain tenun ikat khas Sumba & pengantaran ke Bandara Waingapu.' }
+                ],
+                included: ['Hotel nyaman 3 malam (Sumba Barat & Timur)', 'Mobil SUV AC + Driver berpengalaman', 'Makan 9x sesuai program + air mineral', 'Tiket masuk seluruh objek wisata'],
+                excluded: ['Tiket pesawat (in Tambolaka - out Waingapu)', 'Sewa kuda & pakaian adat foto', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'derawan-labuan-cermin',
+                title: 'Surga Bahari Derawan & Labuan Cermin 4H3M',
+                location: 'Kalimantan Timur',
+                category: 'Pantai & Bahari',
+                duration: '4 Hari 3 Malam',
+                price: 4650000,
+                rating: 4.8,
+                reviews: 131,
+                image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-turquoise-water-of-a-tropical-beach-42919-large.mp4',
+                videoCaption: 'Cinematic Marine • Danau Dua Rasa Labuan Cermin & Penyu Sangalaki',
+                facilities: ['Water Villa Derawan', 'Speedboat Exploration', 'Berenang Bersama Whale Shark'],
+                description: 'Rasakan sensasi menginap di atas laut Pulau Derawan, berenang bersama ubur-ubur tanpa sengat di Kakaban, melihat penyu di Sangalaki, dan mengapung di danau sebening kaca Labuan Cermin.',
+                itinerary: [
+                    { day: 'Hari 1', detail: 'Penjemputan Bandara Berau, perjalanan menuju Tanjung Batu & penyeberangan speedboat ke Water Villa Derawan.' },
+                    { day: 'Hari 2', detail: 'Island hopping ke Pulau Maratua, Goa Halo Tabung, Danau Ubur-ubur Kakaban & konservasi penyu Pulau Sangalaki.' },
+                    { day: 'Hari 3', detail: 'Pengalaman langka berenang bersama Whale Shark di Talisayan & wisata Danau Dua Rasa Labuan Cermin.' },
+                    { day: 'Hari 4', detail: 'Santai pagi di dermaga Derawan, kembali ke Berau & pengantaran menuju Bandara Kalimarau.' }
+                ],
+                included: ['Water Villa di atas laut Derawan (3 malam)', 'Speedboat selama tur & pelampung', 'Makan 9x + BBQ Seafood malam terakhir', 'Dokumentasi Underwater GoPro & Drone'],
+                excluded: ['Tiket pesawat PP ke Berau', 'Alat snorkeling (dapat disewa di lokasi)', 'Pengeluaran pribadi']
+            },
+            {
+                id: 'turki-cappadocia-8h',
+                title: 'Pesona Turki & Cappadocia Klasik 8H7M',
+                location: 'Istanbul - Bursa - Pamukkale - Cappadocia',
+                category: 'Internasional',
+                duration: '8 Hari 7 Malam',
+                price: 13900000,
+                rating: 4.9,
+                reviews: 210,
+                image: 'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?auto=format&fit=crop&w=900&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-hot-air-balloons-flying-over-cappadocia-42890-large.mp4',
+                videoEmbed: 'https://www.youtube.com/embed/80ReGA92yQU?si=kcP87EG_i2-URLwO&rel=0',
+                videoCaption: 'Cinematic Turkey • Balon Udara Cappadocia & Kemegahan Bosphorus',
+                facilities: ['Hotel Bintang 4/5', 'Bosphorus Cruise', 'Tour Leader Indonesia'],
+                description: 'Jelajahi negeri dua benua yang memukau! Dari keagungan Hagia Sophia di Istanbul, teras kapur putih Pamukkale, hingga keajaiban balon udara di langit Cappadocia.',
+                itinerary: [
+                    { day: 'Hari 1-2', detail: 'Tiba di Istanbul, mengunjungi Blue Mosque, Hagia Sophia, Hippodrome & perjalanan menuju kota bersejarah Bursa.' },
+                    { day: 'Hari 3-4', detail: 'Wisata Grand Mosque Bursa, kota kuno Ephesus di Kusadasi, dan kolam teras kapur putih Pamukkale.' },
+                    { day: 'Hari 5-6', detail: 'Menuju Cappadocia via Konya, mengunjungi Goreme Open Air Museum, Pigeon Valley & opsi Hot Air Balloon.' },
+                    { day: 'Hari 7-8', detail: 'Kembali ke Istanbul, Bosphorus Cruise, belanja di Grand Bazaar & pengantaran ke Bandara Istanbul.' }
+                ],
+                included: ['Hotel Bintang 4 & 5 (7 malam)', 'Private Luxury Bus + Free Wi-Fi', 'Makan 3x sehari sesuai jadwal', 'Tiket masuk museum & Bosphorus Cruise'],
+                excluded: ['Tiket pesawat Internasional PP', 'Opsional Hot Air Balloon', 'Tipping guide & driver']
+            }
+        ];
+
+        // 2. STATE APLIKASI & PENYIMPANAN PESANAN LOKAL
+        let currentCategory = 'Semua';
+        let currentKeyword = '';
+        let selectedPackage = null;
+        let currentBookingDraft = null;
+        let selectedPayCategory = 'VA';
+        let selectedBankName = 'BCA';
+        let selectedBankVA = '8801081288997766';
+        let selectedEwalletName = 'GoPay';
+
+        // Data dummy awal untuk fitur Cek Pesanan
+        const savedBookings = {
+            'TTJ-20261': {
+                code: 'TTJ-20261',
+                packageName: 'Pesona Labuan Bajo & Komodo 3H2M',
+                customerName: 'Rizky Pratama',
+                date: '2026-12-28',
+                pax: 2,
+                total: 6900000,
+                paymentMethod: 'Virtual Account BCA',
+                status: 'Lunas / Terverifikasi'
+            }
+        };
+
+        // 3. HELPER FORMATTER RUPIAH
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // 4. RENDER KATALOG & LOGIKA FILTER PENCARIAN
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            const emptyState = document.getElementById('empty-state');
+            const filterStatus = document.getElementById('filter-status');
+            const filterStatusText = document.getElementById('filter-status-text');
+
+            if (!grid) return;
+
+            const filtered = tourPackages.filter(pkg => {
+                const matchCategory = currentCategory === 'Semua' || pkg.category === currentCategory;
+                const keywordLower = currentKeyword.toLowerCase().trim();
+                const matchKeyword = !keywordLower || 
+                    pkg.title.toLowerCase().includes(keywordLower) || 
+                    pkg.location.toLowerCase().includes(keywordLower) ||
+                    pkg.category.toLowerCase().includes(keywordLower) ||
+                    pkg.description.toLowerCase().includes(keywordLower);
+                return matchCategory && matchKeyword;
+            });
+
+            // Tampilkan bar status jika sedang memfilter
+            if (currentCategory !== 'Semua' || currentKeyword !== '') {
+                filterStatus.classList.remove('hidden');
+                const catText = currentCategory !== 'Semua' ? `Kategori "${currentCategory}"` : '';
+                const keyText = currentKeyword !== '' ? `Kata kunci "${currentKeyword}"` : '';
+                const separator = (catText && keyText) ? ' & ' : '';
+                filterStatusText.textContent = `Menampilkan ${filtered.length} paket untuk ${catText}${separator}${keyText}`;
+            } else {
+                filterStatus.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(pkg => `
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Thumbnail -->
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${pkg.image}" 
+                                 onerror="this.src='https://placehold.co/800x600/0d9488/ffffff?text=${encodeURIComponent(pkg.title)}'"
+                                 alt="${pkg.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold">
+                                ${pkg.category}
+                            </span>
+                            <button type="button" onclick="openBookingModal('${pkg.id}', 'video')" title="Tonton Video Cinematic" class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-lg bg-rose-600/95 hover:bg-rose-700 text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition-transform hover:scale-105 cursor-pointer">
+                                <i class="fa-solid fa-play text-[10px]"></i> Video
+                            </button>
+                            <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 text-slate-800 text-xs font-bold shadow-sm flex items-center gap-1">
+                                <i class="fa-solid fa-star text-amber-400"></i> ${pkg.rating}
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+                                <span><i class="fa-solid fa-location-dot text-ocean-600 mr-1"></i> ${pkg.location}</span>
+                                <span><i class="fa-regular fa-clock text-sunset-500 mr-1"></i> ${pkg.duration}</span>
+                            </div>
+
+                            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-ocean-600 transition-colors line-clamp-2">
+                                ${pkg.title}
+                            </h3>
+
+                            <!-- Tag Fasilitas -->
+                            <div class="flex flex-wrap gap-1.5 mt-4">
+                                ${pkg.facilities.map(fac => `
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">
+                                        <i class="fa-solid fa-check text-ocean-600 mr-1"></i>${fac}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Kartu: Harga & CTA -->
+                    <div class="px-6 pb-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[11px] text-slate-400 font-medium">Mulai dari</span>
+                            <span class="text-lg font-extrabold text-ocean-700">${formatRupiah(pkg.price)}</span>
+                            <span class="text-[11px] text-slate-400">/org</span>
+                        </div>
+                        <button onclick="openBookingModal('${pkg.id}')" class="px-4 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer">
+                            Lihat Detail
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+
+            // Update active state tombol kategori
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-ocean-600 text-white shadow-md cursor-pointer';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-ocean-50 border border-slate-200 cursor-pointer';
+                }
+            });
+
+            renderPackages();
+        }
+
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const keyword = document.getElementById('search-keyword').value;
+            const category = document.getElementById('search-category').value;
+
+            currentKeyword = keyword;
+            filterByCategory(category);
+
+            // Scroll halus menuju katalog
+            document.getElementById('paket-wisata').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickFilterDestination(destinationName) {
+            currentKeyword = destinationName;
+            document.getElementById('search-keyword').value = destinationName;
+            filterByCategory('Semua');
+            document.getElementById('paket-wisata').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            currentKeyword = '';
+            document.getElementById('search-keyword').value = '';
+            document.getElementById('search-category').value = 'Semua';
+            filterByCategory('Semua');
+        }
+
+        // 5. MODAL DETAIL & FORM PEMESANAN (MULTI-LANGKAH)
+        function switchModalMedia(mode) {
+            const photoContainer = document.getElementById('modal-photo-container');
+            const videoContainer = document.getElementById('modal-video-container');
+            const tabPhoto = document.getElementById('media-tab-photo');
+            const tabVideo = document.getElementById('media-tab-video');
+            const videoEl = document.getElementById('modal-video');
+
+            if (mode === 'video') {
+                photoContainer.classList.add('hidden');
+                videoContainer.classList.remove('hidden');
+                tabVideo.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-rose-600 shadow-xs transition-all cursor-pointer flex items-center gap-1.5';
+                tabPhoto.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-ocean-700 transition-all cursor-pointer flex items-center gap-1.5';
+                if (videoEl && !videoEl.classList.contains('hidden')) {
+                    videoEl.play().catch(() => {});
+                }
+            } else {
+                videoContainer.classList.add('hidden');
+                photoContainer.classList.remove('hidden');
+                tabPhoto.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-700 shadow-xs transition-all cursor-pointer flex items-center gap-1.5';
+                tabVideo.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-ocean-700 transition-all cursor-pointer flex items-center gap-1.5';
+                if (videoEl) {
+                    videoEl.pause();
+                }
+            }
+        }
+
+        function openBookingModal(packageId, initialMedia = 'photo') {
+            selectedPackage = tourPackages.find(p => p.id === packageId);
+            if (!selectedPackage) return;
+
+            // Reset tampilan modal ke Langkah 1 (Data Pemesan)
+            document.getElementById('modal-detail-view').classList.remove('hidden');
+            document.getElementById('modal-success-view').classList.add('hidden');
+            document.getElementById('booking-form').reset();
+            backToDataStep();
+
+            // Sinkronkan jumlah peserta dari widget pencarian hero jika ada
+            const heroGuests = parseInt(document.getElementById('search-guests').value) || 2;
+            document.getElementById('book-pax').value = heroGuests;
+
+            // Set minimal tanggal keberangkatan (besok)
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('book-date').min = tomorrow.toISOString().split('T')[0];
+
+            // Isi data paket ke modal
+            document.getElementById('modal-img').src = selectedPackage.image;
+            document.getElementById('modal-category').textContent = selectedPackage.category;
+            document.getElementById('modal-rating').textContent = `${selectedPackage.rating} (${selectedPackage.reviews} ulasan)`;
+            document.getElementById('modal-duration').textContent = selectedPackage.duration;
+            document.getElementById('modal-location').textContent = selectedPackage.location;
+            document.getElementById('modal-title').textContent = selectedPackage.title;
+            document.getElementById('modal-desc').textContent = selectedPackage.description;
+
+            // Isi data video cinematic ke modal (mp4 atau embed YouTube).
+            // Embed YouTube hanya berjalan bila halaman dilayani lewat http/https;
+            // jika dibuka langsung sebagai file lokal (file://), YouTube menolaknya (Error 153),
+            // jadi video tetap diputar inline memakai mp4 agar pengunjung tidak melihat error.
+            const videoEl = document.getElementById('modal-video');
+            const videoSrc = document.getElementById('modal-video-src');
+            const embedEl = document.getElementById('modal-video-embed');
+            const embedUrl = selectedPackage.videoEmbed || '';
+            if (embedUrl && location.protocol !== 'file:') {
+                embedEl.src = embedUrl;
+                embedEl.classList.remove('hidden');
+                videoEl.classList.add('hidden');
+                videoSrc.src = '';
+            } else {
+                embedEl.src = '';
+                embedEl.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+                videoEl.poster = selectedPackage.image;
+                videoSrc.src = selectedPackage.videoUrl || '';
+                videoEl.load();
+            }
+            document.getElementById('modal-video-caption').textContent = selectedPackage.videoCaption || `Cinematic Preview • ${selectedPackage.title}`;
+            switchModalMedia(initialMedia);
+
+            // Render Itinerary
+            document.getElementById('modal-itinerary').innerHTML = selectedPackage.itinerary.map(item => `
+                <div class="relative">
+                    <span class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-ocean-600 ring-4 ring-white"></span>
+                    <p class="text-xs font-bold text-ocean-700">${item.day}</p>
+                    <p class="text-xs text-slate-600 mt-0.5">${item.detail}</p>
+                </div>
+            `).join('');
+
+            // Render Included & Excluded
+            document.getElementById('modal-included').innerHTML = selectedPackage.included.map(i => `<li>• ${i}</li>`).join('');
+            document.getElementById('modal-excluded').innerHTML = selectedPackage.excluded.map(e => `<li>• ${e}</li>`).join('');
+
+            updateTotalPrice();
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            const videoEl = document.getElementById('modal-video');
+            if (videoEl) {
+                videoEl.pause();
+            }
+            const embedEl = document.getElementById('modal-video-embed');
+            if (embedEl) {
+                embedEl.src = '';
+            }
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateTotalPrice() {
+            if (!selectedPackage) return;
+            const pax = Math.max(1, parseInt(document.getElementById('book-pax').value) || 1);
+            const total = selectedPackage.price * pax;
+
+            document.getElementById('calc-unit-price').textContent = formatRupiah(selectedPackage.price);
+            document.getElementById('calc-pax-count').textContent = `${pax} Orang`;
+            document.getElementById('calc-total-price').textContent = formatRupiah(total);
+        }
+
+        // Navigasi Langkah 1 -> Langkah 2 (Metode Pembayaran)
+        function goToPaymentStep(e) {
+            e.preventDefault();
+            if (!selectedPackage) return;
+
+            const name = document.getElementById('book-name').value.trim();
+            const email = document.getElementById('book-email').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const date = document.getElementById('book-date').value;
+            const pax = Math.max(1, parseInt(document.getElementById('book-pax').value) || 1);
+            const notes = document.getElementById('book-notes').value.trim();
+            const total = selectedPackage.price * pax;
+
+            currentBookingDraft = { name, email, phone, date, pax, notes, total };
+
+            // Isi ringkasan pesanan di Langkah 2
+            document.getElementById('pay-summary-pkg').textContent = selectedPackage.title;
+            document.getElementById('pay-summary-meta').textContent = `${date} • ${pax} Peserta`;
+            document.getElementById('pay-summary-total').textContent = formatRupiah(total);
+            document.getElementById('card-error-msg').classList.add('hidden');
+
+            // Ubah tampilan ke Langkah 2
+            document.getElementById('booking-step-1').classList.add('hidden');
+            document.getElementById('booking-step-2').classList.remove('hidden');
+
+            // Update indikator langkah
+            document.getElementById('step-connector').className = 'flex-1 h-0.5 bg-ocean-600';
+            document.getElementById('step-indicator-2').className = 'flex items-center gap-1.5 text-xs font-extrabold text-ocean-700';
+            document.getElementById('step-badge-2').className = 'w-5 h-5 rounded-full bg-ocean-600 text-white flex items-center justify-center text-[11px]';
+        }
+
+        // Kembali ke Langkah 1 (Data Pemesan)
+        function backToDataStep() {
+            document.getElementById('booking-step-2').classList.add('hidden');
+            document.getElementById('booking-step-1').classList.remove('hidden');
+
+            document.getElementById('step-connector').className = 'flex-1 h-0.5 bg-slate-200';
+            document.getElementById('step-indicator-2').className = 'flex items-center gap-1.5 text-xs font-bold text-slate-400';
+            document.getElementById('step-badge-2').className = 'w-5 h-5 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[11px]';
+        }
+
+        // Interaksi Pilihan Kategori Pembayaran
+        function selectPaymentCategory(category) {
+            selectedPayCategory = category;
+            ['VA', 'QRIS', 'EWALLET', 'CARD'].forEach(cat => {
+                const panel = document.getElementById(`pay-panel-${cat}`);
+                if (panel) {
+                    if (cat === category) panel.classList.remove('hidden');
+                    else panel.classList.add('hidden');
+                }
+            });
+            document.getElementById('card-error-msg').classList.add('hidden');
+        }
+
+        function selectBankVA(bankName, vaNumber) {
+            selectedBankName = bankName;
+            selectedBankVA = vaNumber;
+            document.getElementById('va-bank-label').textContent = `Nomor Virtual Account ${bankName}`;
+            document.getElementById('va-number-display').textContent = vaNumber;
+            document.getElementById('va-copy-text').textContent = 'Salin';
+
+            document.querySelectorAll('.va-bank-btn').forEach(btn => {
+                if (btn.textContent.trim() === bankName) {
+                    btn.className = 'va-bank-btn active py-1.5 px-2 rounded-lg border-2 border-ocean-600 bg-ocean-50 text-ocean-800 font-extrabold text-[11px] cursor-pointer';
+                } else {
+                    btn.className = 'va-bank-btn py-1.5 px-2 rounded-lg border border-slate-200 bg-white text-slate-700 font-bold text-[11px] cursor-pointer';
+                }
+            });
+        }
+
+        function copyVANumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = selectedBankVA;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            document.getElementById('va-copy-text').textContent = 'Tersalin!';
+        }
+
+        function selectEwallet(walletName) {
+            selectedEwalletName = walletName;
+            document.querySelectorAll('.ewallet-btn').forEach(btn => {
+                if (btn.textContent.trim() === walletName) {
+                    btn.className = 'ewallet-btn active py-1.5 px-2.5 rounded-lg border-2 border-ocean-600 bg-ocean-50 text-ocean-800 font-bold text-xs cursor-pointer';
+                } else {
+                    btn.className = 'ewallet-btn py-1.5 px-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold text-xs cursor-pointer';
+                }
+            });
+        }
+
+        // Konfirmasi Akhir & Simpan Pesanan
+        function confirmPaymentAndBook() {
+            if (!selectedPackage || !currentBookingDraft) return;
+
+            let paymentLabel = '';
+            let paymentStatus = 'Menunggu Verifikasi (Batas 24 Jam)';
+
+            if (selectedPayCategory === 'VA') {
+                paymentLabel = `Virtual Account ${selectedBankName} (${selectedBankVA})`;
+            } else if (selectedPayCategory === 'QRIS') {
+                paymentLabel = 'QRIS Instan (Titik Tuju Travel)';
+            } else if (selectedPayCategory === 'EWALLET') {
+                const ewPhone = document.getElementById('ewallet-phone').value.trim();
+                paymentLabel = `E-Wallet ${selectedEwalletName}` + (ewPhone ? ` (${ewPhone})` : '');
+            } else if (selectedPayCategory === 'CARD') {
+                const cardNum = document.getElementById('card-number').value.replace(/\s+/g, '');
+                const cardExp = document.getElementById('card-expiry').value.trim();
+                const cardCvv = document.getElementById('card-cvv').value.trim();
+                const errEl = document.getElementById('card-error-msg');
+
+                if (cardNum.length < 12 || !cardExp || cardCvv.length < 3) {
+                    errEl.textContent = 'Mohon lengkapi nomor kartu, masa berlaku (MM/YY), dan CVV.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                const last4 = cardNum.slice(-4);
+                paymentLabel = `Kartu Kredit/Debit (•••• ${last4})`;
+                paymentStatus = 'Lunas / Terverifikasi';
+            }
+
+            // Buat kode booking unik
+            const randomNum = Math.floor(10000 + Math.random() * 90000);
+            const bookingCode = `TTJ-${randomNum}`;
+
+            // Simpan ke memori untuk fitur Cek Pesanan
+            savedBookings[bookingCode] = {
+                code: bookingCode,
+                packageName: selectedPackage.title,
+                customerName: currentBookingDraft.name,
+                email: currentBookingDraft.email,
+                phone: currentBookingDraft.phone,
+                date: currentBookingDraft.date,
+                pax: currentBookingDraft.pax,
+                notes: currentBookingDraft.notes,
+                total: currentBookingDraft.total,
+                paymentMethod: paymentLabel,
+                status: paymentStatus
+            };
+
+            // Isi tampilan bukti konfirmasi
+            document.getElementById('conf-code').textContent = bookingCode;
+            document.getElementById('conf-package').textContent = selectedPackage.title;
+            document.getElementById('conf-name').textContent = `${currentBookingDraft.name} (${currentBookingDraft.phone})`;
+            document.getElementById('conf-date').textContent = currentBookingDraft.date;
+            document.getElementById('conf-pax').textContent = `${currentBookingDraft.pax} Peserta`;
+            document.getElementById('conf-payment-method').textContent = paymentLabel;
+            document.getElementById('conf-payment-status').textContent = paymentStatus;
+            document.getElementById('conf-total').textContent = formatRupiah(currentBookingDraft.total);
+            document.getElementById('copy-feedback').classList.add('hidden');
+
+            // Ganti tampilan ke sukses
+            document.getElementById('modal-detail-view').classList.add('hidden');
+            document.getElementById('modal-success-view').classList.remove('hidden');
+        }
+
+        function copyBookingCode() {
+            const code = document.getElementById('conf-code').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            document.getElementById('copy-feedback').classList.remove('hidden');
+        }
+
+        // 6. MODAL CEK PESANAN & FITUR PENDUKUNG
+        function openCheckBookingModal() {
+            document.getElementById('check-booking-result').classList.add('hidden');
+            document.getElementById('check-code-input').value = '';
+            document.getElementById('check-booking-modal').classList.remove('hidden');
+        }
+
+        function closeCheckBookingModal() {
+            document.getElementById('check-booking-modal').classList.add('hidden');
+        }
+
+        function handleCheckBooking(e) {
+            e.preventDefault();
+            const code = document.getElementById('check-code-input').value.trim().toUpperCase();
+            const resultDiv = document.getElementById('check-booking-result');
+            const booking = savedBookings[code];
+
+            resultDiv.classList.remove('hidden');
+            if (booking) {
+                resultDiv.className = 'mt-5 p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 text-sm space-y-1.5';
+                resultDiv.innerHTML = `
+                    <div class="flex items-center justify-between font-bold text-emerald-800 pb-1 border-b border-emerald-200">
+                        <span>Kode: ${booking.code}</span>
+                        <span class="text-xs px-2 py-0.5 rounded bg-emerald-600 text-white">Aktif</span>
+                    </div>
+                    <p class="font-bold text-slate-800 pt-1">${booking.packageName}</p>
+                    <p class="text-xs text-slate-600">Pemesan: <strong>${booking.customerName}</strong> (${booking.pax} Orang)</p>
+                    <p class="text-xs text-slate-600">Berangkat: <strong>${booking.date}</strong></p>
+                    <p class="text-xs text-slate-600">Metode Bayar: <strong>${booking.paymentMethod || 'Transfer Bank'}</strong></p>
+                    <p class="text-xs text-slate-600">Total: <strong class="text-ocean-700">${formatRupiah(booking.total)}</strong></p>
+                    <p class="text-xs text-emerald-700 font-semibold pt-1"><i class="fa-solid fa-circle-info mr-1"></i> ${booking.status}</p>
+                `;
+            } else {
+                resultDiv.className = 'mt-5 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-medium';
+                resultDiv.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Kode booking <strong>${code}</strong> tidak ditemukan. Pastikan penulisan kode sudah benar.`;
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const msg = document.getElementById('newsletter-msg');
+            msg.textContent = `Terima kasih! Promo spesial telah dikirim ke ${emailInput.value}.`;
+            msg.classList.remove('hidden');
+            emailInput.value = '';
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPackages();
+        });
+    </script>
+</body>
+</html>
